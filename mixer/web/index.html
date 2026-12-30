@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app" content="synt-mikser">
+<title>Mikser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a2230'/%3E%3Cpath d='M5 10h3v4H5zM10 7h3v10h-3zM15 9h3v6h-3z' fill='%23f2b134'/%3E%3Cpath d='M14 19h3v5h-3zM19 16h3v11h-3zM24 18h3v7h-3z' fill='%2362b6e8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Mikser</h1>
+
+  <div class="cluster">
+    <button type="button" class="btn" data-act="start" data-icon="start"></button>
+    <button type="button" class="btn big" data-act="play" title="Çal veya duraklat (boşluk tuşu)"></button>
+  </div>
+
+  <div class="lcd">
+    <div><b id="pos">1.1</b><small>ölçü</small></div>
+    <div><b id="time">0:00</b><small>süre</small></div>
+    <div class="meter" id="meter" title="Çıkış düzeyi. Kırmızı yanarsa genel sesi kıs."><i></i></div>
+  </div>
+
+  <div class="cluster tempo">
+    <button type="button" class="btn" data-act="slower" data-icon="minus"></button>
+    <label><input id="tempo" type="text" inputmode="decimal" maxlength="5" aria-label="Mix temposu"><small>mix BPM</small></label>
+    <button type="button" class="btn" data-act="faster" data-icon="plus"></button>
+  </div>
+
+  <label class="master">Genel ses <input id="master" type="range" min="0" max="1.5" step="0.01"></label>
+
+  <div class="cluster end">
+    <button type="button" class="btn" data-act="undo" data-icon="undo"></button>
+    <button type="button" class="btn" data-act="redo" data-icon="redo"></button>
+    <button type="button" class="btn primary" data-act="save" data-icon="save" aria-haspopup="menu"><span>Kaydet</span></button>
+    <button type="button" class="btn" data-act="help"><span>?</span></button>
+  </div>
+</header>
+
+<main class="screen" id="timeline">
+  <div class="bar">
+    <div class="segmented" id="modes" role="group" aria-label="Mix türü"></div>
+    <button type="button" class="btn on-screen" data-act="match" data-icon="magnet" title="Tempo, ton, ses düzeyi ve yeri baştan eşle"><span class="wide">Yeniden eşle</span></button>
+    <div class="cluster" role="group" aria-label="Parça düzenleme">
+      <button type="button" class="btn on-screen" data-act="split" data-icon="cut"><span>Böl</span></button>
+      <button type="button" class="btn on-screen" data-act="copy" data-icon="copy"></button>
+      <button type="button" class="btn on-screen" data-act="paste" data-icon="paste"></button>
+      <button type="button" class="btn on-screen" data-act="remove" data-icon="trash"></button>
+      <button type="button" class="btn on-screen" data-act="extract" data-icon="row"><span class="wide">Yeni satır</span></button>
+    </div>
+    <button type="button" class="btn on-screen" data-act="curve" data-icon="curve" aria-pressed="false"><span class="wide">Ses eğrisi</span></button>
+    <span id="status" role="status"></span>
+    <span class="spacer"></span>
+    <label title="Hizala"><span class="wide">Hizala</span> <select id="snap"><option value="0">Serbest</option><option value="0.25">¼ vuruş</option><option value="0.5">½ vuruş</option><option value="1">Vuruş</option><option value="4">Ölçü</option></select></label>
+    <div class="cluster">
+      <button type="button" class="btn on-screen" data-act="zoomOut" data-icon="minus"></button>
+      <button type="button" class="btn on-screen" data-act="fit"><span>Sığdır</span></button>
+      <button type="button" class="btn on-screen" data-act="zoomIn" data-icon="plus"></button>
+    </div>
+  </div>
+  <div class="ruler-row"><canvas id="ruler"></canvas></div>
+  <div id="decks">
+    <section class="deck" data-deck="a" aria-label="A şarkısı"></section>
+    <section class="deck" data-deck="b" aria-label="B şarkısı"></section>
+  </div>
+  <div id="hscroll" tabindex="-1"><div></div></div>
+  <div id="playhead"></div>
+</main>
+
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept="audio/*,video/mp4,.flac,.m4a,.ogg,.opus,.wma" multiple hidden>
+<noscript>Bu uygulama için JavaScript gerekli.</noscript>
+</body>
+</html>

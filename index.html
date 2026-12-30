@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app" content="synt-studio">
+<title>Synt Mikser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a2230'/%3E%3Cpath d='M4 7h12v4H4z' fill='%23f2b134'/%3E%3Cpath d='M10 14h15v4H10z' fill='%2362b6e8'/%3E%3Cpath d='M6 21h14v4H6z' fill='%2366c7a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-xp-dark.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="loading" data-theme="xp-dark">
+<script>
+  if (!location.protocol.startsWith('http')) addEventListener('DOMContentLoaded', () => {
+    document.body.className = 'direct';
+    document.body.innerHTML = '<p>Synt Mikser’i açmak için klasördeki <b>baslat.bat</b> dosyasına çift tıkla.</p>';
+  });
+</script>
+
+<header class="top">
+  <div class="project-box">
+    <input id="project-name" type="text" maxlength="60" spellcheck="false" aria-label="Proje adı" title="Proje adını değiştir">
+    <div class="line">
+      <button type="button" class="link" data-act="menu" aria-haspopup="menu">Projeler</button>
+      <button type="button" class="link" data-act="openProj" title="Bilgisayardan .syntmix veya .synt proje dosyası aç">Aç</button>
+      <span id="saved" role="status"></span>
+    </div>
+  </div>
+
+  <div class="transport">
+    <button type="button" class="btn" data-act="start" data-icon="start"></button>
+    <button type="button" class="btn big" data-act="play" title="Çal veya duraklat (boşluk tuşu)"></button>
+    <button type="button" class="btn big rec" data-act="record" title="Seçili Synthesizer/Davul kanalına mix ile senkron kayıt yap"></button>
+  </div>
+
+  <div class="lcd" aria-hidden="true">
+    <div><b id="pos">1.1</b><small>ölçü</small></div>
+    <div><b id="time">0:00</b><small>süre</small></div>
+    <div class="lcd-viz">
+      <canvas id="scope" width="160" height="44"></canvas>
+      <div class="meter" id="meter" title="Çıkış düzeyi. Kırmızı yanarsa genel sesi kıs."><i></i></div>
+    </div>
+  </div>
+
+  <div class="cluster tempo">
+    <button type="button" class="btn" data-act="slower" data-icon="minus"></button>
+    <label><input id="tempo" type="text" inputmode="decimal" maxlength="5" aria-label="Ortak tempo"><small>BPM</small></label>
+    <button type="button" class="btn" data-act="faster" data-icon="plus"></button>
+  </div>
+
+  <div class="toggles cluster">
+    <button type="button" class="btn toggle" data-act="loop" data-icon="loop" title="Cetveldeki sarı aralığı tekrar tekrar çal"><span>Döngü</span></button>
+    <button type="button" class="btn toggle" data-act="metro" data-icon="metro" title="Kayıt sırasında vuruşları duyur"><span>Metronom</span></button>
+    <button type="button" class="btn toggle" data-act="quant" data-icon="magnet" title="Kaydettiğin notaları ritme oturt"><span>Hizala</span></button>
+  </div>
+
+  <label class="master"><span>Ses</span> <input id="master" type="range" min="0" max="1.5" step="0.01" aria-label="Genel ses"></label>
+
+  <div class="cluster end">
+    <button type="button" class="btn" data-act="undo" data-icon="undo"></button>
+    <button type="button" class="btn" data-act="redo" data-icon="redo"></button>
+    <button type="button" class="btn primary" data-act="save" data-icon="save" aria-haspopup="menu"><span>Kaydet</span></button>
+    <button type="button" class="btn" data-act="theme" title="Tema değiştir: XP Fütüristik Karanlık / Klasik"><span>Tema</span></button>
+    <button type="button" class="btn" data-act="help"><span>?</span></button>
+  </div>
+</header>
+
+<main class="screen" id="timeline">
+  <div id="timeline-view">
+    <div class="bar">
+      <button type="button" class="btn on-screen" data-act="match" data-icon="magnet" title="İki şarkının tempo, ton ve ses düzeyini eşle"><span>Eşle</span></button>
+      <div class="cluster" role="group" aria-label="Düzenleme">
+        <button type="button" class="btn on-screen" data-act="split" data-icon="cut"><span>Böl</span></button>
+        <button type="button" class="btn on-screen" data-act="copy" data-icon="copy"></button>
+        <button type="button" class="btn on-screen" data-act="paste" data-icon="paste"></button>
+        <button type="button" class="btn on-screen" data-act="remove" data-icon="trash"></button>
+        <button type="button" class="btn on-screen" data-act="extract" data-icon="row"><span class="wide">Yeni satır</span></button>
+        <button type="button" class="btn on-screen" data-act="curve" data-icon="curve" aria-pressed="false"><span class="wide">Ses eğrisi</span></button>
+        <button type="button" class="btn on-screen" data-act="synthAuto" data-icon="fx" aria-pressed="false"><span class="wide">Otomasyon</span></button>
+        <select id="auto-param-sel" aria-label="Synth otomasyon parametresi" title="Çizilecek Synth parametresi" hidden>
+          <option value="cut">Filtre (Cut)</option>
+          <option value="rev">Reverb</option>
+          <option value="vol">Ses</option>
+        </select>
+        <button type="button" class="btn on-screen" data-act="liveFx" data-icon="spark" aria-pressed="false"><span>Canlı FX</span></button>
+        <button type="button" class="btn on-screen" data-act="addCue" data-icon="flag"><span class="wide">+ Cue</span></button>
+        <button type="button" class="btn on-screen" data-act="editNotes" data-icon="pencil"><span class="wide">Notalar</span></button>
+      </div>
+      <div class="cluster">
+        <button type="button" class="btn on-screen" data-act="addSong" data-icon="plus"><span>Şarkı</span></button>
+        <button type="button" class="btn on-screen strong" data-act="addSynth" data-icon="plus" aria-haspopup="menu"><span>Synth</span></button>
+      </div>
+      <span id="status" role="status"></span>
+      <span class="spacer"></span>
+      <label title="Hizala"><span class="wide">Hizala</span> <select id="snap"><option value="0">Serbest</option><option value="0.25">¼ vuruş</option><option value="0.5">½ vuruş</option><option value="1">Vuruş</option><option value="4">Ölçü</option></select></label>
+      <div class="cluster">
+        <button type="button" class="btn on-screen" data-act="zoomOut" data-icon="minus"></button>
+        <button type="button" class="btn on-screen" data-act="fit"><span>Sığdır</span></button>
+        <button type="button" class="btn on-screen" data-act="zoomIn" data-icon="plus"></button>
+      </div>
+    </div>
+
+    <div id="fx-dock" class="fx-dock" hidden></div>
+
+    <div class="ruler-row">
+      <div class="ruler-corner">Kanallar</div>
+      <div class="ruler-wrap">
+        <canvas id="ruler"></canvas>
+        <div id="loop-bar" class="loop"><i class="edge l"></i><i class="edge r"></i></div>
+        <div id="cue-layer" class="cue-layer"></div>
+      </div>
+    </div>
+
+    <div id="lanes-scroll">
+      <div id="decks">
+        <section class="deck" data-deck="a" aria-label="A şarkısı"></section>
+        <section class="deck" data-deck="b" aria-label="B şarkısı"></section>
+      </div>
+      <section id="synth-section" aria-label="Synthesizer kanalları">
+        <div id="synth-rows"></div>
+      </section>
+    </div>
+
+    <div id="hscroll" tabindex="-1"><div></div></div>
+    <div id="playhead"></div>
+  </div>
+
+  <div id="editor-view" hidden>
+    <div id="editor-bar" class="bar"></div>
+    <div class="views">
+      <div id="roll" hidden></div>
+      <div id="steps" hidden></div>
+    </div>
+  </div>
+
+  <div id="countin" hidden></div>
+</main>
+
+<section class="instrument" aria-label="Synthesizer">
+  <div id="inst-head" class="inst-head"></div>
+  <div id="inst-play" class="inst-play" hidden></div>
+  <div id="panel" class="panel"></div>
+  <div id="keys"></div>
+</section>
+
+<div id="toast" role="status"></div>
+<input id="audio-file" type="file" accept="audio/*,video/mp4,.flac,.m4a,.ogg,.opus,.wma" multiple hidden>
+<input id="proj-file" type="file" accept=".syntmix,.synt,.json,application/json" hidden>
+<noscript>Bu uygulama için JavaScript gerekli.</noscript>
+</body>
+</html>

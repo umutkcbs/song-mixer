@@ -1,0 +1,702 @@
+/* Deneysel Tema: Windows XP Royale Noir / Zune / WMP11 esintili fütüristik 3D karanlık tema.
+   Klasik görünümün tam yedeği css/style.classic.backup.css dosyasındadır; üst çubuktan tek tıkla geçiş yapılabilir. */
+
+body[data-theme="xp-dark"] {
+  --body: #11151d;
+  --panel: #1b2230;
+  --raised: #293244;
+  --edge: #465570;
+  --ink: #e8f0fb;
+  --ink-2: #94a6c2;
+  --cap: #131923;
+
+  --screen: #0b1019;
+  --screen-2: #161f2f;
+  --screen-line: #28354c;
+  --screen-line-2: #182234;
+  --on: #eaf3ff;
+  --on-2: #90a6c7;
+
+  --xp-cyan: #3cc6ff;
+  --xp-blue: #157de0;
+  --xp-amber: #ff9a2e;
+  --rec: #eb3636;
+  color-scheme: dark;
+
+  /* Fırçalanmış koyu titanyum / antrasit gövde dokusu */
+  background:
+    repeating-linear-gradient(180deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 0%, #242d3e 0%, #141923 52%, #0b0e14 100%);
+  color: var(--ink);
+}
+
+body[data-theme="xp-dark"] :focus-visible { outline: 2px solid var(--xp-cyan); outline-offset: 2px; }
+
+body[data-theme="xp-dark"] kbd {
+  background: linear-gradient(180deg, #323c50 0%, #1c2330 100%);
+  border: 1px solid #526380;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .6);
+  color: #e9f2ff;
+}
+
+/* ---------- Kaydırma çubukları (koyu metalik) ---------- */
+body[data-theme="xp-dark"] ::-webkit-scrollbar { width: 11px; height: 11px; }
+body[data-theme="xp-dark"] ::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #0b1018, #121a28);
+  border-left: 1px solid #222e42;
+}
+body[data-theme="xp-dark"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4b5a75 0%, #313c52 50%, #263044 52%, #36445d 100%);
+  border: 1px solid #161d2b;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28);
+}
+body[data-theme="xp-dark"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5d7399 0%, #3b4c6b 50%, #2d3b54 52%, #445a80 100%);
+}
+
+/* ---------- XP Royale / Zune 3D Parlak Cam-Metal Düğmeler ---------- */
+body[data-theme="xp-dark"] .btn {
+  color: #e8f1fd;
+  background: linear-gradient(180deg, #465269 0%, #2f384a 48%, #212836 51%, #2a3345 100%);
+  border: 1px solid #4e5e7a;
+  border-bottom-color: #161c26;
+  border-radius: 7px;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / .65);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .28),
+    inset 0 -1px 0 rgb(110 190 255 / .12),
+    0 2px 4px rgb(0 0 0 / .5);
+  transition: border-color .12s, box-shadow .12s, filter .12s, transform .06s;
+}
+body[data-theme="xp-dark"] .btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #556684 0%, #38455d 48%, #263144 51%, #33425c 100%);
+  border-color: #5bc4ff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .4),
+    0 0 10px rgb(60 198 255 / .38),
+    0 2px 5px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .btn:active:not(:disabled) {
+  background: linear-gradient(180deg, #1b2230 0%, #242d3e 100%);
+  border-color: #3cc6ff;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / .82), 0 0 6px rgb(60 198 255 / .25);
+  transform: translateY(1px);
+}
+body[data-theme="xp-dark"] .btn:disabled {
+  opacity: .38;
+  box-shadow: none;
+}
+
+body[data-theme="xp-dark"] .btn.big {
+  border-radius: 9px;
+  background: linear-gradient(180deg, #4f5e78 0%, #333f54 48%, #232c3d 51%, #2f3b52 100%);
+}
+body[data-theme="xp-dark"] .btn.primary,
+body[data-theme="xp-dark"] .btn.toggle[aria-pressed=true] {
+  color: #fff;
+  background: linear-gradient(180deg, #49cbff 0%, #1c8ce6 48%, #0e6cc4 51%, #1b8eed 100%);
+  border-color: #79dcff;
+  border-bottom-color: #09447e;
+  text-shadow: 0 1px 2px rgb(0 28 64 / .75);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .55),
+    0 0 12px rgb(46 184 255 / .45),
+    0 2px 5px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .btn.primary:hover:not(:disabled),
+body[data-theme="xp-dark"] .btn.toggle[aria-pressed=true]:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+body[data-theme="xp-dark"] .btn.rec .icon {
+  color: #ff5252;
+  filter: drop-shadow(0 0 5px rgb(255 60 60 / .65));
+}
+body[data-theme="xp-dark"].is-recording .btn.rec,
+body[data-theme="xp-dark"] .btn.danger {
+  color: #fff;
+  background: linear-gradient(180deg, #ff6961 0%, #d92b2b 48%, #a91818 51%, #d62d2d 100%);
+  border-color: #ff9c96;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 0 14px rgb(255 58 58 / .6);
+}
+
+body[data-theme="xp-dark"] .btn.on-screen {
+  background: linear-gradient(180deg, #344159 0%, #222c3e 48%, #18202e 51%, #202a3d 100%);
+  border-color: #3e4e6b;
+  border-bottom-color: #0f1520;
+  color: #dce8fa;
+}
+body[data-theme="xp-dark"] .btn.on-screen:hover:not(:disabled) {
+  background: linear-gradient(180deg, #425372 0%, #2c3951 48%, #1f2a3e 51%, #2a3954 100%);
+  border-color: #4cc2ff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), 0 0 8px rgb(60 198 255 / .32);
+}
+body[data-theme="xp-dark"] .btn.on-screen.strong,
+body[data-theme="xp-dark"] .btn.on-screen[aria-pressed=true] {
+  background: linear-gradient(180deg, #49cbff 0%, #1c8ce6 48%, #0e6cc4 51%, #1b8eed 100%);
+  border-color: #7cdfff;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 28 64 / .7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .52), 0 0 11px rgb(46 184 255 / .45);
+}
+body[data-theme="xp-dark"] .btn.on-screen.has-fx {
+  border-color: var(--c);
+  color: var(--c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 0 8px color-mix(in srgb, var(--c) 45%, transparent);
+}
+body[data-theme="xp-dark"] .btn.small {
+  background: none; border-color: transparent; box-shadow: none; text-shadow: none;
+}
+body[data-theme="xp-dark"] .btn.small:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3c4d6b 0%, #263247 100%);
+  border-color: #57719c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+}
+
+/* ---------- Üst Çubuk (Fütüristik XP Metalik Başlık Şeridi) ---------- */
+body[data-theme="xp-dark"] .top {
+  background: linear-gradient(180deg, #323c4e 0%, #232a38 48%, #181e29 51%, #202836 100%);
+  border-bottom: 1px solid #41516b;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .22),
+    inset 0 -1px 0 rgb(0 0 0 / .75),
+    0 3px 12px rgb(0 0 0 / .55);
+  margin-bottom: 8px;
+}
+body[data-theme="xp-dark"] #project-name {
+  color: #f0f6ff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .7);
+}
+body[data-theme="xp-dark"] #project-name:hover {
+  border-color: #4d6282;
+  background: rgb(10 15 24 / .45);
+}
+body[data-theme="xp-dark"] #project-name:focus {
+  background: #0d131f;
+  border-color: var(--xp-cyan);
+  box-shadow: 0 0 8px rgb(60 198 255 / .4);
+}
+body[data-theme="xp-dark"] .link {
+  color: #77d4ff;
+  text-shadow: 0 0 6px rgb(60 198 255 / .25);
+}
+body[data-theme="xp-dark"] .link:hover { color: #b5e9ff; }
+body[data-theme="xp-dark"] #saved { color: #8da2bf; }
+body[data-theme="xp-dark"] #saved[data-state=error],
+body[data-theme="xp-dark"] #saved[data-state=stale] { color: #ff7e75; }
+
+/* Gömülü Cam OLED Gösterge (2000'ler Winamp / WMP LCD) */
+body[data-theme="xp-dark"] .lcd {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #050910 0%, #0a1423 55%, #0d1c30 100%);
+  border: 1px solid #3c4f6d;
+  border-top-color: #0b0f17;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 8px rgb(0 0 0 / .95),
+    inset 0 0 14px rgb(40 175 255 / .14),
+    0 1px 0 rgb(255 255 255 / .16);
+}
+body[data-theme="xp-dark"] .lcd::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 52% 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / .13) 0%, rgb(255 255 255 / .02) 100%);
+  pointer-events: none;
+}
+body[data-theme="xp-dark"] .lcd b {
+  color: #7beeff;
+  text-shadow: 0 0 9px rgb(55 215 255 / .65);
+}
+body[data-theme="xp-dark"] .lcd small { color: #5f86a8; }
+body[data-theme="xp-dark"] .meter {
+  background: #0d1726;
+  border: 1px solid #1e314d;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .9);
+}
+body[data-theme="xp-dark"] .meter i {
+  background: linear-gradient(90deg, #25e8b2 0%, #58d5ff 55%, #ffc740 84%, #ff4c4c 100%);
+  box-shadow: 0 0 8px rgb(56 225 255 / .55);
+}
+body[data-theme="xp-dark"] .meter.clip i {
+  background: linear-gradient(90deg, #ff7043 0%, #ff2e4c 100%);
+  box-shadow: 0 0 10px rgb(255 56 80 / .85);
+}
+
+body[data-theme="xp-dark"] #tempo {
+  color: #8eeeff;
+  background: linear-gradient(180deg, #0b111c, #141e2e);
+  border: 1px solid #3e506e;
+  border-radius: 6px;
+  padding: 2px 4px;
+  text-shadow: 0 0 7px rgb(60 198 255 / .45);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .8), 0 1px 0 rgb(255 255 255 / .14);
+}
+body[data-theme="xp-dark"] #tempo:focus {
+  background: #070d17;
+  border-color: var(--xp-cyan);
+  color: #fff;
+}
+body[data-theme="xp-dark"] .master input { accent-color: var(--xp-cyan); }
+
+/* ---------- Ana Zaman Çizelgesi Ekranı (Boyutlu Çerçeve) ---------- */
+body[data-theme="xp-dark"] .screen {
+  background: #0b1019;
+  border: 1px solid #3c4d68;
+  border-top-color: #53688a;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .14),
+    0 8px 26px rgb(0 0 0 / .72);
+}
+
+body[data-theme="xp-dark"] .bar {
+  background: linear-gradient(180deg, #263145 0%, #1a2333 49%, #131a27 51%, #192233 100%);
+  border-bottom: 1px solid #32435e;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+}
+body[data-theme="xp-dark"] .bar select {
+  background-color: #161f2f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239ec5e8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1a2436 0%, #111824 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 7px center, 0 0;
+  border-color: #425575;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .7), 0 1px 0 rgb(255 255 255 / .1);
+}
+body[data-theme="xp-dark"] select option {
+  background-color: #161f2f;
+  color: #eaf3ff;
+}
+
+body[data-theme="xp-dark"] .segmented {
+  border-color: #465a7a;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .45);
+}
+body[data-theme="xp-dark"] .segmented button {
+  background: linear-gradient(180deg, #323f56 0%, #1f2839 50%, #18202e 52%, #222d40 100%);
+  color: #c8d9f2;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+body[data-theme="xp-dark"] .segmented button + button { border-left-color: #3d4f6c; }
+body[data-theme="xp-dark"] .segmented button[aria-pressed=true] {
+  background: linear-gradient(180deg, #47caff 0%, #1a8be6 49%, #0e6bc2 51%, #1b8fec 100%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 30 65 / .7);
+}
+body[data-theme="xp-dark"] .segmented.light { border-color: #4d6080; }
+body[data-theme="xp-dark"] .segmented.light button {
+  background: linear-gradient(180deg, #3b4860 0%, #252e3f 50%, #1d2534 52%, #283346 100%);
+  color: #d6e4f7;
+}
+body[data-theme="xp-dark"] .segmented.light button[aria-pressed=true] {
+  background: linear-gradient(180deg, #47caff 0%, #1a8be6 49%, #0e6bc2 51%, #1b8fec 100%);
+  color: #fff;
+}
+
+/* Canlı FX & Cue Çubuğu */
+body[data-theme="xp-dark"] #fx-dock {
+  background: linear-gradient(180deg, #131b29 0%, #0d131e 100%);
+  border-bottom: 1px solid #2b3b54;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / .65);
+}
+body[data-theme="xp-dark"] .fx-pad {
+  background: linear-gradient(180deg, #33425c 0%, #202a3d 49%, #161e2d 51%, #202b40 100%);
+  border: 1px solid #4a5e80;
+  border-radius: 7px;
+}
+body[data-theme="xp-dark"] .fx-pad.active {
+  background: linear-gradient(180deg, #ffbe55 0%, #f5861a 49%, #cf6208 51%, #f28a1d 100%);
+  border-color: #ffd685;
+  color: #180b00;
+  text-shadow: 0 1px 0 rgb(255 255 255 / .4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 0 14px rgb(255 148 36 / .72);
+}
+body[data-theme="xp-dark"] .cue-flag {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cc) 100%, #fff 28%) 0%, var(--cc) 55%, color-mix(in srgb, var(--cc) 80%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 2px 6px rgb(0 0 0 / .6);
+}
+
+/* Cetvel */
+body[data-theme="xp-dark"] .ruler-row {
+  background: linear-gradient(180deg, #192334 0%, #101724 100%);
+  border-bottom-color: #2c3d57;
+}
+body[data-theme="xp-dark"] .ruler-corner {
+  background: linear-gradient(180deg, #212c40 0%, #151d2c 100%);
+  color: #7ea1c9;
+  border-right-color: #2f405c;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / .7);
+}
+
+/* ---------- Şarkı Desteleri & EQ/Filtre Şeridi ---------- */
+body[data-theme="xp-dark"] .deck {
+  border-bottom: 1px solid #2d3e58;
+  background: #0d131e;
+}
+body[data-theme="xp-dark"] .deck-head {
+  background: linear-gradient(180deg, #2b374d 0%, #1d2638 49%, #151c2a 51%, #1b2436 100%);
+  border-bottom: 1px solid #2b3a52;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+body[data-theme="xp-dark"] .badge {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 100%, #fff 35%) 0%, var(--c) 52%, color-mix(in srgb, var(--c) 76%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 0 10px color-mix(in srgb, var(--c) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 70%, #fff);
+}
+body[data-theme="xp-dark"] .controls input[type=text] {
+  background: linear-gradient(180deg, #090e17, #121b2b);
+  border-color: #3f5270;
+  color: #8eeeff;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .85);
+}
+body[data-theme="xp-dark"] .deck-fx {
+  background: linear-gradient(180deg, #162030 0%, #0f1622 100%);
+  border-top-color: #2e3f5b;
+  border-bottom-color: #28374f;
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .fx-val {
+  color: #7ee8ff;
+  text-shadow: 0 0 6px rgb(60 198 255 / .35);
+}
+
+body[data-theme="xp-dark"] .strips,
+body[data-theme="xp-dark"] .strips-compact {
+  background: linear-gradient(90deg, #121926 0%, #0f1521 100%);
+  border-right-color: #2e3e59;
+}
+body[data-theme="xp-dark"] .strip + .strip { border-top-color: #1f2b40; }
+body[data-theme="xp-dark"] .channel,
+body[data-theme="xp-dark"] .mini-stem {
+  background: linear-gradient(180deg, #273348 0%, #1a2232 50%, #141b28 52%, #1d2638 100%);
+  border-color: #3c4e6b;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 1px 2px rgb(0 0 0 / .45);
+}
+body[data-theme="xp-dark"] .channel[aria-pressed=true],
+body[data-theme="xp-dark"] .mini-stem[aria-pressed=true] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 100%, #fff 32%) 0%, var(--c) 50%, color-mix(in srgb, var(--c) 78%, #000) 52%, color-mix(in srgb, var(--c) 92%, #000) 100%);
+  border-color: color-mix(in srgb, var(--c) 70%, #fff);
+  color: #0e131b;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .58), 0 0 10px color-mix(in srgb, var(--c) 45%, transparent);
+}
+body[data-theme="xp-dark"] .drop {
+  background: linear-gradient(180deg, rgb(28 38 56 / .55), rgb(15 21 33 / .75));
+  border-color: #3c5070;
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / .5);
+}
+body[data-theme="xp-dark"] .progress .track {
+  background: #0a0f18;
+  border: 1px solid #2f405e;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .85);
+}
+body[data-theme="xp-dark"] .progress .track i {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 100%, #fff 35%) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+  box-shadow: 0 0 10px var(--c);
+}
+
+/* ---------- Synthesizer Kanalları ve 3D Bloklar ---------- */
+body[data-theme="xp-dark"] .synth-row { border-bottom-color: #253247; }
+body[data-theme="xp-dark"] .synth-head {
+  background: linear-gradient(180deg, #1b2435 0%, #121926 100%);
+  border-right-color: #2e3f5b;
+  box-shadow: inset 5px 0 var(--c), inset 0 1px 0 rgb(255 255 255 / .08);
+}
+body[data-theme="xp-dark"] .synth-row.selected .synth-head {
+  background: linear-gradient(180deg, #27364f 0%, #1a2538 100%);
+  box-shadow: inset 5px 0 var(--c), inset 0 0 12px color-mix(in srgb, var(--c) 22%, transparent);
+}
+body[data-theme="xp-dark"] .synth-lane {
+  background-color: #0d131e;
+  background-image:
+    linear-gradient(to right, #2e3e58 1px, transparent 1px),
+    linear-gradient(to right, #182233 1px, transparent 1px);
+}
+body[data-theme="xp-dark"] .synth-row.selected .synth-lane { background-color: #111928; }
+body[data-theme="xp-dark"] .flag {
+  background: linear-gradient(180deg, #2a364c 0%, #1b2333 100%);
+  border-color: #415473;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14);
+}
+body[data-theme="xp-dark"] .flag.mute[aria-pressed=true] {
+  background: linear-gradient(180deg, #ff8b78 0%, #e0523c 55%, #b83724 100%);
+  border-color: #ffa699;
+  color: #1f0804;
+  box-shadow: 0 0 8px rgb(240 100 80 / .5);
+}
+body[data-theme="xp-dark"] .flag.solo[aria-pressed=true] {
+  background: linear-gradient(180deg, #ffe578 0%, #e6b81d 55%, #bf920a 100%);
+  border-color: #fff0a8;
+  color: #1f1702;
+  box-shadow: 0 0 8px rgb(242 200 60 / .55);
+}
+body[data-theme="xp-dark"] .s-clip {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 100%, #fff 28%) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 82%, #000) 52%, color-mix(in srgb, var(--c) 92%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--c) 70%, #fff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), 0 2px 6px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .s-clip.selected {
+  box-shadow: 0 0 0 2px #0b1019, 0 0 0 3.5px #fff, 0 0 14px color-mix(in srgb, var(--c) 65%, transparent);
+}
+body[data-theme="xp-dark"] .auto-tip {
+  background: linear-gradient(180deg, #27364f 0%, #151e2d 100%);
+  border-color: var(--xp-cyan);
+  color: #8eeeff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .75), 0 0 10px rgb(60 198 255 / .35);
+}
+
+/* ---------- Piano Roll & Davul Adım Izgarası ---------- */
+body[data-theme="xp-dark"] .roll-area {
+  --row-dark: #0e1420;
+  --row-light: #151e2e;
+  --row-line: #1d293e;
+  --row-c: #3d5275;
+}
+body[data-theme="xp-dark"] .roll-area .note {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ch) 100%, #fff 32%) 0%, var(--ch) 52%, color-mix(in srgb, var(--ch) 78%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--ch) 70%, #fff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 1px 4px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .roll-area .note.selected {
+  background: linear-gradient(180deg, #fff 0%, #d4eeff 100%);
+  border-color: #fff;
+  box-shadow: 0 0 10px rgb(120 220 255 / .8);
+}
+body[data-theme="xp-dark"] .rk.natural {
+  background: linear-gradient(90deg, #d7e0ec 0%, #f1f5fb 100%);
+  color: #141c28;
+}
+body[data-theme="xp-dark"] .rk.sharp {
+  background: linear-gradient(90deg, #1b2434 0%, #2a364c 100%);
+  color: #d7e4f8;
+}
+body[data-theme="xp-dark"] .step {
+  background: linear-gradient(180deg, #2a374e 0%, #1c2536 100%);
+  border: 1px solid #384966;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
+}
+body[data-theme="xp-dark"] .step.b {
+  background: linear-gradient(180deg, #202a3d 0%, #151c2a 100%);
+  border-color: #2d3b54;
+}
+body[data-theme="xp-dark"] .step[aria-pressed=true] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ch) 100%, #fff 35%) 0%, var(--ch) 50%, color-mix(in srgb, var(--ch) 78%, #000) 100%);
+  border-color: color-mix(in srgb, var(--ch) 70%, #fff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 0 10px color-mix(in srgb, var(--ch) 55%, transparent);
+}
+
+/* ---------- Alt Synthesizer Konsolu (Donanım Kasa + 3D Düğmeler & Klavye) ---------- */
+body[data-theme="xp-dark"] .instrument {
+  margin-top: 8px;
+  background: linear-gradient(180deg, #283142 0%, #1b2230 35%, #131823 100%);
+  border-top: 1px solid #485975;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .2),
+    0 -4px 16px rgb(0 0 0 / .55);
+}
+body[data-theme="xp-dark"] .inst-name {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ch) 100%, #fff 30%) 0%, var(--ch) 50%, color-mix(in srgb, var(--ch) 78%, #000) 100%);
+  color: #0e141c;
+  border: 1px solid color-mix(in srgb, var(--ch) 70%, #fff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 0 12px color-mix(in srgb, var(--ch) 45%, transparent);
+}
+body[data-theme="xp-dark"] .inst-play {
+  background: linear-gradient(180deg, #1d2637 0%, #141b28 100%);
+  border: 1px solid #354561;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .09);
+}
+body[data-theme="xp-dark"] .inst-play select {
+  background-color: #1c2536;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239ec5e8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #273348 0%, #182030 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 6px center, 0 0;
+  border-color: #465a7b;
+  color: #e6f0fd;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+}
+body[data-theme="xp-dark"] .inst-play select:disabled {
+  background-color: #141b28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%237d91ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: #7d91ad;
+}
+body[data-theme="xp-dark"] .inst-play .sep { background: #364763; }
+
+body[data-theme="xp-dark"] .group {
+  background: linear-gradient(180deg, #222b3d 0%, #161d2b 100%);
+  border: 1px solid #384863;
+  border-top-color: #4c6082;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 3px 8px rgb(0 0 0 / .45);
+}
+body[data-theme="xp-dark"] .group h3 {
+  color: #9dc2eb;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / .75);
+}
+body[data-theme="xp-dark"] .env { stroke: var(--xp-cyan); filter: drop-shadow(0 0 4px rgb(60 198 255 / .55)); }
+
+/* 3D Metalik Döner Düğmeler (Knobs) */
+body[data-theme="xp-dark"] .knob svg { filter: drop-shadow(0 2px 3px rgb(0 0 0 / .7)); }
+body[data-theme="xp-dark"] .knob .cap {
+  fill: #273245;
+  stroke: #566b8d;
+  stroke-width: 1.4;
+}
+body[data-theme="xp-dark"] .knob:hover .cap,
+body[data-theme="xp-dark"] .knob.turning .cap {
+  fill: #344460;
+  stroke: var(--xp-cyan);
+}
+body[data-theme="xp-dark"] .knob .hand {
+  stroke: var(--ch);
+  filter: drop-shadow(0 0 4px var(--ch));
+}
+body[data-theme="xp-dark"] .knob .ticks line { stroke: #3a4963; }
+body[data-theme="xp-dark"] .knob .ticks .lit {
+  stroke: var(--xp-cyan);
+  filter: drop-shadow(0 0 3px rgb(60 198 255 / .7));
+}
+body[data-theme="xp-dark"] .knob-label { color: #d5e3f7; }
+body[data-theme="xp-dark"] .knob-value { color: #7fa8d4; }
+body[data-theme="xp-dark"] .knob.turning .knob-value { color: #82eeff; }
+
+/* 3D Parlak Piyano Klavyesi & Davul Pedleri */
+body[data-theme="xp-dark"] .piano {
+  background: linear-gradient(180deg, #0b0f17 0%, #141c29 100%);
+  border: 1px solid #3b4c68;
+  border-top: 4px solid var(--ch);
+  border-radius: 6px 6px 10px 10px;
+  box-shadow:
+    0 -2px 14px color-mix(in srgb, var(--ch) 45%, transparent),
+    inset 0 4px 10px rgb(0 0 0 / .85),
+    0 4px 14px rgb(0 0 0 / .65);
+}
+body[data-theme="xp-dark"] .piano .key.white {
+  background: linear-gradient(180deg, #d7e0ec 0%, #f5f8fd 18%, #ffffff 78%, #d3dde9 100%);
+  color: #161f2c;
+  box-shadow: inset 0 -3px 4px rgb(0 0 0 / .18), inset 0 1px 0 #fff, 0 2px 3px rgb(0 0 0 / .5);
+}
+body[data-theme="xp-dark"] .piano .key.white.out-scale {
+  background: linear-gradient(180deg, #98a6b8 0%, #b9c5d4 22%, #c2cddb 80%, #98a6b8 100%);
+  color: #1f2b3a;
+}
+body[data-theme="xp-dark"] .piano .key.white.out-scale span { color: #2b394a; }
+body[data-theme="xp-dark"] .piano .key.black {
+  background: linear-gradient(180deg, #3c485e 0%, #1c2330 22%, #0e131c 86%, #2a3548 100%);
+  border: 1px solid #090d14;
+  border-top: 0;
+  box-shadow:
+    inset 0 -3px 4px rgb(255 255 255 / .12),
+    inset 1px 0 0 rgb(255 255 255 / .15),
+    0 4px 7px rgb(0 0 0 / .78);
+}
+body[data-theme="xp-dark"] .piano .key.in-scale::before {
+  box-shadow: 0 0 8px var(--ch);
+}
+body[data-theme="xp-dark"] .piano .key.on,
+body[data-theme="xp-dark"] .pad.on {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ch) 100%, #fff 38%) 0%, var(--ch) 55%, color-mix(in srgb, var(--ch) 75%, #000) 100%) !important;
+  color: #0b1118 !important;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / .35), 0 0 18px color-mix(in srgb, var(--ch) 80%, transparent);
+}
+body[data-theme="xp-dark"] .pad-cell {
+  background: linear-gradient(180deg, #232d40 0%, #161d2b 100%);
+  border-color: #3a4c6a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 3px 8px rgb(0 0 0 / .5);
+}
+body[data-theme="xp-dark"] .pad {
+  background: linear-gradient(180deg, #313f57 0%, #1d2636 48%, #151c29 52%, #1f293b 100%);
+  border: 1px solid #485d7e;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .24), 0 2px 6px rgb(0 0 0 / .6);
+}
+body[data-theme="xp-dark"] .pad:hover {
+  border-color: var(--xp-cyan);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 0 10px rgb(60 198 255 / .35);
+}
+
+/* ---------- Menüler, Pencereler ve Bildirimler (XP Royale Noir Pencere Tarzı) ---------- */
+body[data-theme="xp-dark"] .menu {
+  background: linear-gradient(180deg, #252f42 0%, #18202e 100%);
+  border: 1px solid #4e6385;
+  border-radius: 9px;
+  color: #e8f1fd;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 12px 32px rgb(0 0 0 / .78);
+}
+body[data-theme="xp-dark"] .menu button { color: #e8f1fd; }
+body[data-theme="xp-dark"] .menu button:hover,
+body[data-theme="xp-dark"] .menu button:focus-visible {
+  background: linear-gradient(180deg, #3baeff 0%, #1778d4 50%, #1063b5 52%, #1a82e0 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35);
+}
+body[data-theme="xp-dark"] .menu button:hover small { color: #dcf2ff; }
+body[data-theme="xp-dark"] .menu .checked {
+  background: linear-gradient(180deg, #35a8ff 0%, #136dc4 100%) !important;
+  color: #fff;
+}
+body[data-theme="xp-dark"] .menu .danger { color: #ff857a; }
+body[data-theme="xp-dark"] .menu .danger:hover {
+  background: linear-gradient(180deg, #ff6961 0%, #c92424 100%);
+  color: #fff;
+}
+body[data-theme="xp-dark"] .menu small { color: #8da2bf; }
+body[data-theme="xp-dark"] .menu hr { border-top-color: #34445e; }
+
+body[data-theme="xp-dark"] dialog {
+  background: linear-gradient(180deg, #232c3d 0%, #151c29 100%);
+  color: #e8f1fd;
+  border: 1px solid #4e6386;
+  border-top-color: #6b85b0;
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 20px 60px rgb(0 0 0 / .82);
+}
+body[data-theme="xp-dark"] dialog::backdrop { background: rgb(4 8 15 / .72); backdrop-filter: blur(2px); }
+body[data-theme="xp-dark"] dialog header {
+  margin: -20px -22px 14px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #34435d 0%, #222e42 49%, #192233 51%, #202c40 100%);
+  border-bottom: 1px solid #3f5270;
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+}
+body[data-theme="xp-dark"] dialog h2 { text-shadow: 0 -1px 0 rgb(0 0 0 / .75); }
+body[data-theme="xp-dark"] dialog select,
+body[data-theme="xp-dark"] dialog input[type=text],
+body[data-theme="xp-dark"] dialog input[type=number] {
+  background-color: #0e1420;
+  color: #eaf3ff;
+  border-color: #465a7b;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .7);
+}
+body[data-theme="xp-dark"] dialog select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239ec5e8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body[data-theme="xp-dark"] .item,
+body[data-theme="xp-dark"] .project { border-top-color: #2c3a52; }
+body[data-theme="xp-dark"] .item-open:hover:not(:disabled),
+body[data-theme="xp-dark"] .project-open:hover {
+  background: linear-gradient(180deg, #2a3852 0%, #1e293d 100%);
+}
+body[data-theme="xp-dark"] .item-open small,
+body[data-theme="xp-dark"] .project-open small { color: #8da4c2; }
+body[data-theme="xp-dark"] .transcribe-status {
+  background: #122136;
+  border: 1px solid #2d5580;
+  color: #8eeeff;
+}
+
+body[data-theme="xp-dark"] #toast {
+  background: linear-gradient(180deg, #2d3c56 0%, #1b2538 50%, #141c2b 52%, #1d283d 100%);
+  color: #edf6ff;
+  border: 1px solid #52b8ff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 8px 28px rgb(0 0 0 / .78), 0 0 16px rgb(56 190 255 / .3);
+}

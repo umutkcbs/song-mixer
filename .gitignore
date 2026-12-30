@@ -1,0 +1,18 @@
+# Python ortamları ve önbellek
+.venv/
+mixer/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Kullanıcı şarkıları, ayrılmış kanallar, önbellek ve yerel projeler
+data/
+mixer/data/
+*.syntmix
+*.tmp
+
+# Yerel IDE / araç ayarları
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
