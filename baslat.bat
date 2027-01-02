@@ -13,7 +13,7 @@ if not defined PY if exist "mixer\.venv\Scripts\python.exe" (
 if defined PY goto calistir
 
 echo İlk kurulum: yaklaşık 3 GB indirilecek. İnternet hızına göre birkaç dakika sürer.
-py -3.10 -m venv .venv || python -m venv .venv || goto hata
+py -3.10 -m venv .venv || py -3.13 -m venv .venv || python -m venv .venv || goto hata
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto hata
 set "PY=.venv\Scripts\python.exe"
 echo tamam> ".venv\kuruldu.txt"

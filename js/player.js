@@ -95,6 +95,8 @@ export function applyDeckFx(d = null) {
 /* ---------- Canlı DJ FX Pedleri ---------- */
 
 let braking = false;
+let frozen = null; // Tekrar pedi basılıyken parçanın beklediği vuruş
+const STUTTERS = ['stutter4', 'stutter8'];
 export function setLiveFxPad(id, on) {
   ensureAudio();
   if (id === 'brake') {
@@ -102,17 +104,36 @@ export function setLiveFxPad(id, on) {
     braking = on;
     const t = ctx.currentTime;
     if (on) {
+      if (player.playing && !player.waiting && !player.rec) {
+        // Plak yavaşlarken parça yaklaşık 0,14 saniye daha ilerler; orada durur.
+        frozen ??= Math.max(0, beatAtTime(t + 0.143));
+        stopSynthScheduled();
+      }
       for (const v of voices.values()) v.brake?.(t);
     } else if (player.playing && !player.waiting) {
       const b = Math.max(0, heardBeat());
       silenceDecks();
       stopSynthScheduled();
       beginAt(b, 0.03);
+      for (const v of voices.values()) v.spinUp?.(ctx.currentTime + 0.03);
     }
     emit('livefx');
     return;
   }
+  const stutter = STUTTERS.includes(id);
+  if (stutter && on && frozen == null && player.playing && !player.waiting && !player.rec) {
+    frozen = Math.max(0, beatAtTime(ctx.currentTime));
+  }
   liveFx.setPad(id, on);
+  if (stutter && !on && !braking && frozen != null && !STUTTERS.some((s) => liveFx.active.has(s))) {
+    const b = frozen;
+    frozen = null;
+    if (player.playing && !player.waiting) {
+      silenceDecks();
+      stopSynthScheduled();
+      beginAt(b, 0.01);
+    } else player.pos = b;
+  }
   emit('livefx');
 }
 export function isLiveFxActive(id) {
@@ -121,6 +142,7 @@ export function isLiveFxActive(id) {
 }
 export function releaseAllLiveFx() {
   if (braking) setLiveFxPad('brake', false);
+  for (const id of STUTTERS) if (liveFx?.active.has(id)) setLiveFxPad(id, false);
   liveFx?.releaseAll();
   emit('livefx');
 }
@@ -259,6 +281,18 @@ function startVoice(out, x, stem, buffer, time, beat, tempo, endLimit = Infinity
           src.playbackRate.exponentialRampToValueAtTime(0.04, t + 0.48);
         } catch { /* bitmiş */ }
       }
+      level.gain.setTargetAtTime(0, t + 0.4, 0.03);
+    },
+    spinUp(t) {
+      // Yavaştan hızlanır, kısa süre hızlı gidip kaybettiği zamanı kapatır; böylece ritim kaymaz.
+      for (const { src } of parts) {
+        try {
+          const rate = src.playbackRate;
+          rate.setValueAtTime(0.04, t);
+          rate.linearRampToValueAtTime(1.617, t + 0.45);
+          rate.linearRampToValueAtTime(1, t + 0.7);
+        } catch { /* bitmiş */ }
+      }
     },
     stop() {
       level.gain.setTargetAtTime(0, c.currentTime, 0.004);
@@ -298,6 +332,7 @@ export const mixEnd = () => Math.max(audioEnd(), state.project ? synthEnd(state.
 
 export function heardBeat() {
   if (!player.playing || player.waiting || !ctx) return player.pos;
+  if (frozen != null) return frozen;
   return beatAtTime(ctx.currentTime - latency());
 }
 
@@ -368,7 +403,7 @@ function scheduleDecksAt(startTime, startBeat, endLimit, keepOld = false) {
 }
 
 function tick() {
-  if (!player.playing || player.waiting || !ctx) return;
+  if (!player.playing || player.waiting || !ctx || (braking && !player.rec)) return;
   const now = ctx.currentTime;
   while (segs.length > 1 && segs[1].time < now - 1) segs.shift();
   for (let guard = 0; guard < 64; guard++) {
@@ -422,7 +457,7 @@ function sync() {
   liveFx?.syncTempo();
   if (ctx) master.gain.setTargetAtTime(state.project.master, ctx.currentTime, 0.01);
   if (player.waiting && !player.loading) { player.waiting = false; begin(); return; }
-  if (!player.playing || player.waiting) return;
+  if (!player.playing || player.waiting || (braking && !player.rec)) return;
 
   const hasAudio = readyDecks().length > 0;
   if (state.project.bpm !== playTempo) {
@@ -469,6 +504,7 @@ function sync() {
 }
 
 function beginAt(beat, delay = 0.06) {
+  frozen = null;
   startClock();
   const t0 = ctx.currentTime + delay;
   playTempo = state.project.bpm;

@@ -18,7 +18,7 @@ import {
 } from './player.js';
 import { LIVE_FX_PADS } from './live-fx.js';
 import { waves, colorOf, frame, redraw, zoom, fit, stepOf } from './view.js';
-import {
+import { setFade,
   board, copy, cut, duplicate, extract, homeOf, mergeBack, moveBy, paste,
   remove, select, selectAll, selection, setSnap, snap, split,
 } from './clips.js';
@@ -320,6 +320,12 @@ on('clip-menu', ({ x, y, at, onClip, d, span }) => {
   menu(pointAt(x, y), [
     onClip && { label: 'Buradan böl', hint: 'S', action: () => split(at) },
     onClip && { label: 'Bu parçayı notalara dönüştür…', hint: 'Synt', action: () => openTranscribeDialog(d, 'bass', { onlyClipId: span?.clip.id }) },
+    onClip && '-',
+    onClip && { label: 'Fade in (yavaşça açıl): 1 ölçü', action: () => setFade(['fadeIn'], BAR) },
+    onClip && { label: 'Fade in (yavaşça açıl): 4 ölçü', action: () => setFade(['fadeIn'], BAR * 4) },
+    onClip && { label: 'Fade out (yavaşça kısıl): 1 ölçü', action: () => setFade(['fadeOut'], BAR) },
+    onClip && { label: 'Fade out (yavaşça kısıl): 4 ölçü', action: () => setFade(['fadeOut'], BAR * 4) },
+    onClip && { label: 'Fade’leri kaldır', action: () => setFade(['fadeIn', 'fadeOut'], 0) },
     onClip && '-',
     onClip && { label: 'Kes', hint: 'Ctrl+X', action: cut },
     onClip && { label: 'Kopyala', hint: 'Ctrl+C', action: () => copy() },

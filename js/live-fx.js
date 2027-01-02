@@ -86,12 +86,12 @@ function buildHallImpulse(ctx) {
 }
 
 export const LIVE_FX_PADS = [
-  { id: 'stutter4', name: '1/4 Tekrar', tip: 'Basılı tut: son 1/4 vuruşu ritme kilitli tekrarlar' },
-  { id: 'stutter8', name: '1/8 Tekrar', tip: 'Basılı tut: son 1/8 vuruşu hızla tekrarlar (roll)' },
-  { id: 'sweep', name: 'Drop Yükseliş', tip: 'Basılı tut: bası süpürür, bırakınca drop indirir' },
-  { id: 'reverb', name: 'Yankı Fırlat', tip: 'Basılı tut: büyük salon yankısına fırlatır, bırakınca kuyruk sürer' },
-  { id: 'dub', name: 'Dub Eko', tip: 'Basılı tut: ritme kilitli 3/16 dub eko gönderir' },
-  { id: 'brake', name: 'Plak Durdur', tip: 'Basılı tut: çalan şarkıları plak gibi yavaşlatıp durdurur' },
+  { id: 'stutter4', name: '1/4 Tekrar', tip: 'Basılı tut: son 1/4 vuruşu tekrarlar, bırakınca oradan devam eder' },
+  { id: 'stutter8', name: '1/8 Tekrar', tip: 'Basılı tut: son 1/8 vuruşu hızla tekrarlar, bırakınca oradan devam eder' },
+  { id: 'sweep', name: 'Drop Yükseliş', tip: 'Basılı tut: bası süpürür, bırakınca geri süpürerek iner' },
+  { id: 'reverb', name: 'Yankı Fırlat', tip: 'Basılı tut: büyük salon yankısına fırlatır, bırakınca yavaşça söner' },
+  { id: 'dub', name: 'Dub Eko', tip: 'Basılı tut: ritme kilitli 3/16 dub eko gönderir, bırakınca yavaşça söner' },
+  { id: 'brake', name: 'Plak Durdur', tip: 'Basılı tut: çalan şarkıları plak gibi yavaşlatıp durdurur, bırakınca yeniden hızlandırır' },
 ];
 
 export function createLiveFxRack(ctx, dest, getBpm) {
@@ -158,7 +158,18 @@ export function createLiveFxRack(ctx, dest, getBpm) {
     dubDelay.delayTime.setTargetAtTime(clamp(spb * 0.75, 0.05, 1.9), ctx.currentTime, 0.02);
   }
 
+  // Pedden gelen değeri olduğu yerden hedefe götürür: süre verilirse düz rampayla (çıkış efekti), verilmezse hızlıca.
+  function glide(param, value, { over = 0, tc = 0.015, exp = false } = {}) {
+    const t = ctx.currentTime, now = param.value;
+    param.cancelScheduledValues(t);
+    param.setValueAtTime(now, t);
+    if (!over) param.setTargetAtTime(value, t, tc);
+    else if (exp) param.exponentialRampToValueAtTime(value, t + over);
+    else param.linearRampToValueAtTime(value, t + over);
+  }
+
   function setPad(id, on) {
+    if (on === active.has(id)) return;
     const t = ctx.currentTime;
     const spb = 60 / Math.max(30, getBpm());
     if (on) active.add(id); else active.delete(id);
@@ -182,26 +193,27 @@ export function createLiveFxRack(ctx, dest, getBpm) {
     }
 
     if (id === 'reverb') {
-      throwSend.gain.setTargetAtTime(on ? 0.95 : 0, t, on ? 0.02 : 0.04);
+      glide(throwSend.gain, on ? 0.95 : 0, on ? { tc: 0.02 } : { over: spb * 4 });
       return;
     }
 
     if (id === 'dub') {
       dubDelay.delayTime.setValueAtTime(clamp(spb * 0.75, 0.05, 1.9), t);
-      dubSend.gain.setTargetAtTime(on ? 0.9 : 0, t, on ? 0.015 : 0.04);
+      glide(dubSend.gain, on ? 0.9 : 0, on ? { tc: 0.015 } : { over: spb * 4 });
       return;
     }
 
     if (id === 'sweep') {
-      postSweep.frequency.cancelScheduledValues(t);
-      postSweep.Q.cancelScheduledValues(t);
       if (on) {
-        postSweep.frequency.setValueAtTime(Math.max(30, postSweep.frequency.value), t);
+        const from = Math.max(30, postSweep.frequency.value);
+        postSweep.frequency.cancelScheduledValues(t);
+        postSweep.Q.cancelScheduledValues(t);
+        postSweep.frequency.setValueAtTime(from, t);
         postSweep.frequency.exponentialRampToValueAtTime(2800, t + Math.min(2.2, spb * 3));
         postSweep.Q.setTargetAtTime(5.5, t, 0.15);
       } else {
-        postSweep.frequency.setTargetAtTime(18, t, 0.015);
-        postSweep.Q.setTargetAtTime(0.7, t, 0.015);
+        glide(postSweep.frequency, 18, { over: spb * 2, exp: true });
+        glide(postSweep.Q, 0.7, { over: spb * 2 });
       }
     }
   }

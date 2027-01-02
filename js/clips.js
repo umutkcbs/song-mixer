@@ -114,6 +114,21 @@ export function moveBy(d, by, whole = false) {
   });
 }
 
+/* ---------- Fade ---------- */
+
+export function setFade(sides, beats) {
+  const spans = selected();
+  if (!spans.length) { tell('Önce bir parçaya tıklayıp seç.'); return; }
+  edit(() => {
+    for (const { clip, start, end } of spans) {
+      for (const side of sides) {
+        const other = side === 'fadeIn' ? 'fadeOut' : 'fadeIn';
+        clip[side] = Math.max(0, Math.min(beats, end - start - (sides.includes(other) ? 0 : clip[other])));
+      }
+    }
+  });
+}
+
 /* ---------- Ek satırlar ---------- */
 
 export function extract() {
